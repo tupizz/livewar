@@ -1,0 +1,44 @@
+RULES FOR THE GDELT SAMPLE
+Written on 30 December 2026 after the snapshot was saved and before any linked article was opened.
+At that point about 14 article URLs had been seen in a terminal listing. No article text had been read.
+
+Population
+  Every event in the snapshot that measure() counts in the kinetic part for the last 72 hours
+  (not disputed, not diplomatic_shift, humanitarian, ceasefire, base or statement) with source "GDELT 2.0".
+
+Sample
+  200 events. Strata are the conflicts. Seats are proportional to the size of each stratum (largest remainder).
+  Events are sorted by id inside each stratum and drawn without replacement with Python random.Random(20261230).
+
+What is read
+  The first linked article of the event (source_urls[0]), then its other links if the first cannot be read.
+  The headline and the text decide. The GDELT label, place and actor do not.
+
+Verdicts
+  real       The article reports a specific act of organized armed violence (clash, strike, shelling, drone attack,
+             raid, bombing, armed attack on civilians, armed abduction by an organized group) that
+             a) happened in this conflict: its territory, or its declared parties acting on each other elsewhere, and
+             b) happened no more than 7 days before the GDELT day.
+             No event that counts before it in the same conflict describes the same incident.
+  duplicate  The article meets the test above, but the same incident is already counted:
+             a) by a press event of the same conflict in the same 72 hours, or
+             b) by another GDELT event of the same conflict. Among GDELT events for one incident, the lowest id
+                is the one that counts, and all the others are duplicates.
+             The same incident means the same attackers, the same place or the same named wave of attacks,
+             and the same day. When it is not clear that two reports are the same incident, they are not duplicates.
+  not combat The article has no such incident: a court case, an arrest without a fight, ordinary crime,
+             an accident, a protest, a statement, talks, a sanction, analysis, history, sport or culture,
+             an incident of another conflict, or one more than 7 days old.
+  unknown    No linked page can be read, or what can be read does not settle the question. Never a guess.
+
+Choices that favour GDELT, on purpose
+  The 7 day limit is wider than the 72 hours of the index.
+  Doubt about whether two reports are the same incident keeps both.
+  In countries whose conflict is with gangs, cartels or bandits, armed violence by those groups is real.
+  A wrong place, a wrong label or a wrong actor does not make an event fail if the incident is real.
+
+Decision
+  Share = real / 200, with a 95% Wilson interval.
+  Two bounds: every unknown counted as not real, and every unknown counted as real.
+  More than 85% real and distinct: stop, the change is not justified.
+  If the two bounds fall on different sides of 85%: the answer is unclear.
