@@ -1,0 +1,332 @@
+LiveWar, final checks
+commit 84737ca3d102f7605194400d23f926c373a19e51 fix(archive): say when a war starts on the date of its LiveWar page
+base   fde4f4a7d3ce8d99bf9dfe09a8feb92c3bd2de23 (main)
+date   2026-12-30T23:41Z, node v24.13.0, macOS, clean clone
+
+$ npm run typecheck, on each commit of the branch
+exit 0  e1b3af1 refactor(dialog): share the dialog frame
+exit 0  650feae refactor(era): make the date chooser reusable
+exit 0  390ef97 fix(dialog): return the focus when a dialog closes
+exit 0  f98d054 feat(era): open the date chooser below its button when the space above is short
+exit 0  0c489e6 feat(archive): date the wars behind every day since 1914
+exit 0  1d4999a feat(archive): show which war covers every day since 1914
+exit 0  8034a22 feat(archive): link the wall of days from the archive and the era bar
+exit 0  dea5d98 docs(archive): explain how the wall of days counts
+exit 0  dc763d1 fix(archive): give the end of the Great Syrian Revolt as a month
+exit 0  10ecc3f fix(archive): name the parties of a war evenly
+exit 0  eedef67 fix(archive): keep the day marker whole at the edges of the wall
+exit 0  ff59876 fix(archive): ask to count a war again
+exit 0  f6f7b62 fix(archive): say that the years beside a war are the ones on record
+exit 0  c5f5490 fix(archive): say what the zero rests on before 1946 and in 1946
+exit 0  f92be00 docs(archive): test the zero under stricter rules
+exit 0  5979429 test(archive): check that the date chooser opens below its button
+exit 0  70f61d2 test(archive): count the address writes themselves
+exit 0  84737ca fix(archive): say when a war starts on the date of its LiveWar page
+
+$ python -I community.py fde4f4a7d3ce8d99bf9dfe09a8feb92c3bd2de23 (Tokens4Humanity/.github, lingua-language-detector 2.0.2)
+Community checks passed.
+exit 0
+
+$ npx tsx scripts/days.ts --check
+182 wars, 48291 bytes
+exit 0
+
+$ npm run verify
+
+> livewar@0.1.0 verify
+> npm run build && npm test && npm run cf:check
+
+
+> livewar@0.1.0 build
+> npm run typecheck && vite build
+
+
+> livewar@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./shared/pages" without a file extension (vite.config.ts:2:41). Add the file extension
+  - import "./shared/routes" without a file extension (vite.config.ts:3:38). Add the file extension
+  - import "./catalog" without a file extension (shared/pages.ts:2:44). Add the file extension
+  - import "./time" without a file extension (shared/pages.ts:3:28). Add the file extension
+  - import "./catalog" without a file extension (shared/routes.ts:2:33). Add the file extension
+  - import "./routes" without a file extension (shared/pages.ts:4:60). Add the file extension
+  - import "./time" without a file extension (shared/routes.ts:3:22). Add the file extension
+  - import "./days" without a file extension (shared/pages.ts:5:64). Add the file extension
+  - JSON import "../data/days/wars.json" without import attributes (shared/pages.ts:6:18). Add `with { type: 'json' }`
+  - import "../data/historical/campaigns" without a file extension (shared/pages.ts:7:24). Add the file extension
+  - JSON import "../public/history/cuba.json" without import attributes (shared/pages.ts:8:18). Add `with { type: 'json' }`
+  - import "../data/conflicts/openings" without a file extension (shared/catalog.ts:1:27). Add the file extension
+  - import "./types" without a file extension (shared/time.ts:1:19). Add the file extension
+  - import "./types" without a file extension (shared/days.ts:1:19). Add the file extension
+  - import "./pack" without a file extension (data/historical/campaigns.ts:1:35). Add the file extension
+  - import "../data/historical/pack" without a file extension (shared/catalog.ts:2:24). Add the file extension
+  - import "./era" without a file extension (shared/days.ts:2:45). Add the file extension
+  - import "./ww1" without a file extension (data/historical/campaigns.ts:2:24). Add the file extension
+  - import "../data/historical/imports" without a file extension (shared/catalog.ts:3:23). Add the file extension
+  - JSON import "../data/conflicts/catalog.json" without import attributes (shared/catalog.ts:4:21). Add `with { type: 'json' }`
+  - JSON import "../data/conflicts/emerging.json" without import attributes (shared/catalog.ts:5:22). Add `with { type: 'json' }`
+  - import "./routes" without a file extension (shared/days.ts:3:24). Add the file extension
+  - import "./ww2" without a file extension (data/historical/campaigns.ts:3:25). Add the file extension
+  - import "./vietnam" without a file extension (data/historical/campaigns.ts:4:23). Add the file extension
+  - import "./korea" without a file extension (data/historical/campaigns.ts:5:21). Add the file extension
+  - import "./angola" without a file extension (data/historical/campaigns.ts:6:22). Add the file extension
+  - JSON import "./colombia.json" without import attributes (data/conflicts/openings.ts:2:22). Add `with { type: 'json' }`
+  - JSON import "./atlas.json" without import attributes (data/historical/pack.ts:2:20). Add `with { type: 'json' }`
+  - import "./bosnia" without a file extension (data/historical/campaigns.ts:7:22). Add the file extension
+  - import "./pack" without a file extension (data/historical/imports.ts:2:20). Add the file extension
+  - import "./types" without a file extension (shared/era.ts:1:33). Add the file extension
+  - import "./venezuela" without a file extension (data/historical/campaigns.ts:8:25). Add the file extension
+  - import "./time" without a file extension (shared/era.ts:2:34). Add the file extension
+  - import "./pack" without a file extension (data/historical/vietnam.ts:1:52). Add the file extension
+  - import "./pack" without a file extension (data/historical/ww2.ts:1:48). Add the file extension
+  - import "./pack" without a file extension (data/historical/ww1.ts:1:46). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 5927 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  8.27 kB │ gzip:   3.10 kB
+dist/assets/draco_encoder-DuMN0TyD.js                           49.00 kB
+dist/assets/draco_encoder-B6Bmr8gN.mjs                          49.11 kB
+dist/assets/draco_wasm_wrapper_gltf-fZCQGLGb.js                 58.45 kB
+dist/assets/draco_wasm_wrapper_gltf-BSNHOLvh.mjs                58.56 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                      58.76 kB
+dist/assets/draco_wasm_wrapper-DLuCbb1v.mjs                     58.87 kB
+dist/assets/zlib-VzZIbt9s.wasm                                  75.59 kB │ gzip:  34.94 kB
+dist/assets/zlib-5grA09BE.wasm                                  82.07 kB │ gzip:  37.32 kB
+dist/assets/lerc-wasm-CcWaYBBN.wasm                            117.02 kB │ gzip:  32.09 kB
+dist/assets/draco_decoder_gltf-Dy0AidmB.wasm                   192.59 kB │ gzip:  64.16 kB
+dist/assets/draco_decoder-DsQ12WqX.wasm                        285.94 kB │ gzip:  89.71 kB
+dist/assets/draco_encoder-2Tcju8Ns.wasm                        370.18 kB │ gzip: 111.25 kB
+dist/assets/maplibre-gl-worker-nLUNR9hF.js                     506.00 kB
+dist/assets/draco_decoder-B6I1uUjq.js                          720.14 kB
+dist/assets/draco_decoder-DoqMcGmW.mjs                         720.26 kB
+dist/preview/livewar.png                                     1,049.46 kB
+dist/preview/ukraine.png                                     1,277.08 kB
+dist/assets/Page-DKtWewEz.css                                    6.15 kB │ gzip:   1.93 kB
+dist/assets/index-BEDuVb5-.css                                 148.93 kB │ gzip:  28.07 kB
+dist/assets/json-loader-BfCFX8GG.js                              0.05 kB │ gzip:   0.07 kB
+dist/assets/image-bundled-CqWyaFCP.js                            0.06 kB │ gzip:   0.08 kB
+dist/assets/float16-DWI1hYfo.js                                  0.22 kB │ gzip:   0.17 kB
+dist/assets/webgpu-C9eTwkKa.js                                   0.23 kB │ gzip:   0.18 kB
+dist/assets/draco-javascript-loader-with-parser-Cp5IBOt6.js      0.31 kB │ gzip:   0.23 kB
+dist/assets/draco-wasm-loader-with-parser-8Lt77YAf.js            0.33 kB │ gzip:   0.24 kB
+dist/assets/draco3d-loader-with-parser-DGAMzO8Z.js               0.34 kB │ gzip:   0.25 kB
+dist/assets/venezuela-H8LALl7M.js                                0.73 kB │ gzip:   0.48 kB
+dist/assets/append-arrow-column-BM6jhoVw.js                      1.02 kB │ gzip:   0.55 kB
+dist/assets/arrow-stream-processor-B-YzU42J.js                   1.30 kB │ gzip:   0.65 kB
+dist/assets/utf8-utils-DUpVLmAx.js                               1.79 kB │ gzip:   0.82 kB
+dist/assets/split-arrow-buffers-Z8hn4sm4.js                      1.87 kB │ gzip:   0.87 kB
+dist/assets/image-bundled-DTRVhjbs.js                            2.68 kB │ gzip:   1.19 kB
+dist/assets/initialize-wasm-module-ChFj6ifY.js                   3.40 kB │ gzip:   1.31 kB
+dist/assets/expressions-KBZI97g4.js                              3.45 kB │ gzip:   1.44 kB
+dist/assets/query-progressive-C847uqh5.js                        3.62 kB │ gzip:   1.50 kB
+dist/assets/gulf-DTPH1OU3.js                                     3.94 kB │ gzip:   1.34 kB
+dist/assets/catalog-query-source-COlIMkTU.js                     4.40 kB │ gzip:   1.60 kB
+dist/assets/arrow-converter-Cln20Joy.js                          4.86 kB │ gzip:   2.07 kB
+dist/assets/take-arrow-rows-DzdlcjXh.js                          5.70 kB │ gzip:   2.45 kB
+dist/assets/convert-arrow-schema-BOA9MzKZ.js                     6.66 kB │ gzip:   2.05 kB
+dist/assets/falklands-KhWpAiuw.js                                9.49 kB │ gzip:   2.50 kB
+dist/assets/angola-LGhzxIUz.js                                   9.62 kB │ gzip:   2.11 kB
+dist/assets/Arrow.dom-Ch53lcYI.js                                9.65 kB │ gzip:   3.00 kB
+dist/assets/basis-bundled-entry-Blw4CkIT.js                     10.94 kB │ gzip:   3.73 kB
+dist/assets/bosnia-uo2J54Oq.js                                  11.70 kB │ gzip:   1.80 kB
+dist/assets/stencil-state-jUuSJH-m.js                           15.73 kB │ gzip:   4.78 kB
+dist/assets/query-executor-Bh1C8uuA.js                          17.90 kB │ gzip:   6.30 kB
+dist/assets/data-query-Cf1y9Js0.js                              18.52 kB │ gzip:   6.43 kB
+dist/assets/parse-draco-1K4GWriH.js                             19.39 kB │ gzip:   6.62 kB
+dist/assets/webgl-Bw4ZbHDN.js                                   22.22 kB │ gzip:   7.64 kB
+dist/assets/vietnam-CeT9QlLT.js                                 26.09 kB │ gzip:   5.00 kB
+dist/assets/meshopt-decoder-DLhvcGxt.js                         26.23 kB │ gzip:   7.25 kB
+dist/assets/korea-CNHe1SgE.js                                   27.32 kB │ gzip:   4.24 kB
+dist/assets/sql-parser-CfGdxShY.js                              30.58 kB │ gzip:   8.85 kB
+dist/assets/accessor-queries-BxmyvaLW.js                        32.78 kB │ gzip:  11.73 kB
+dist/assets/recordbatch-BWTeNdOm.js                             36.92 kB │ gzip:  10.04 kB
+dist/assets/vector-9c44mJEp.js                                  57.05 kB │ gzip:  15.26 kB
+dist/assets/query-DKFcd1rE.js                                   57.15 kB │ gzip:  18.61 kB
+dist/assets/compiler-DCGOMNvU.js                                62.69 kB │ gzip:  19.64 kB
+dist/assets/Page-BuhmiRmG.js                                    68.36 kB │ gzip:  20.03 kB
+dist/assets/webgpu-device-Cv0KIQGF.js                           81.53 kB │ gzip:  21.15 kB
+dist/assets/webgl-device-BuaMVfiG.js                           103.24 kB │ gzip:  30.47 kB
+dist/assets/serialization-2Vz1cFUB.js                          115.27 kB │ gzip:  23.97 kB
+dist/assets/gltf-loader-Ca9RA-Vx.js                            149.94 kB │ gzip:  45.35 kB
+dist/assets/ww1-DmzavH5E.js                                    184.00 kB │ gzip:  33.70 kB
+dist/assets/ww2-CXCjpARI.js                                    459.84 kB │ gzip:  76.60 kB
+dist/assets/index-DCyXb82l.js                                1,583.69 kB │ gzip: 463.17 kB
+dist/assets/TheaterLayers-CFUfhZ3g.js                        1,946.63 kB │ gzip: 550.73 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1300 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.54s
+
+> livewar@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /private.
+
+(node:59066) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59071) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59074) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59075) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59081) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59069) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59078) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59076) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  21 passed (21)
+      Tests  183 passed (183)
+   Start at  20:41:57
+   Duration  1.61s (transform 4.61s, setup 0ms, import 11.51s, tests 3.75s, environment 1ms)
+
+
+> livewar@0.1.0 cf:check
+> wrangler deploy --dry-run --outdir work/dry
+
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+✨ Read 1966 files from the assets directory /private./dist
+Total Upload: 2962.98 KiB / gzip: 701.23 KiB
+Your Worker has access to the following bindings:
+Binding                                                                       Resource                  
+env.STREAM (StreamHub)                                                        Durable Object            
+env.EMAIL (unrestricted - senders: alerts@livewar.org)                        Send Email                
+env.POLL (livewar-poll)                                                       Queue                     
+env.DB (livewar)                                                              D1 Database               
+env.SNAPSHOTS (livewar-snapshots)                                             R2 Bucket                 
+env.AI                                                                        AI                        
+env.ASSETS                                                                    Assets                    
+env.LIVE_FEEDS ("true")                                                       Environment Variable      
+env.PUBLIC_ORIGIN ("https://livewar.org")                                     Environment Variable      
+env.EMAIL_DELIVERY ("disabled")                                               Environment Variable      
+env.EMAIL_FROM ("alerts@livewar.org")                                         Environment Variable      
+env.DAILY_EMAIL_LIMIT ("200")                                                 Environment Variable      
+env.AI_DAILY_REQUEST_LIMIT ("100")                                            Environment Variable      
+env.TRANSLATION_DAILY_LIMIT ("1000")                                          Environment Variable      
+env.OPENAI_MODEL ("gpt-5.4-nano")                                             Environment Variable      
+
+--dry-run: exiting now.
+exit 0
+
+$ npm run dev -- --seed (in the background)
+$ npm run test:e2e
+
+> livewar@0.1.0 test:e2e
+> playwright test
+
+
+Running 69 tests using 1 worker
+
+[1/69] tests/e2e/blocs.pw.ts:3:1 › choosing blocs marks the parties, keeps the address and stops at two
+[2/69] tests/e2e/blocs.pw.ts:25:1 › Archive hides the blocs and Active keeps them, on links and on the way back
+[3/69] tests/e2e/blocs.pw.ts:43:1 › a direct Archive link ignores blocs and its pins stay clickable
+[4/69] tests/e2e/blocs.pw.ts:53:68 › bloc controls leave every Active pin and the status clickable at 761×580
+[5/69] tests/e2e/blocs.pw.ts:53:68 › bloc controls leave every Active pin and the status clickable at 1440×900
+[6/69] tests/e2e/blocs.pw.ts:69:1 › the picker shows the sources of the chosen blocs on a phone
+[7/69] tests/e2e/blocs.pw.ts:78:1 › conflict labels follow the parties in each conflict panel, not its flags
+[8/69] tests/e2e/comparisons.pw.ts:24:1 › compare Marne from the archive and reopen exactly the shared position
+[9/69] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Taegu with the same camera
+[10/69] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Yanggu with the same camera
+[11/69] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Huambo with the same camera
+[12/69] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Jajce with the same camera
+[13/69] tests/e2e/comparisons.pw.ts:92:1 › Normandy dates respect map layers and return to normal replay on scrub or play
+[14/69] tests/e2e/comparisons.pw.ts:122:1 › four orbit drags and arrow keys agree, switching dates preserves manual perspective
+[15/69] tests/e2e/comparisons.pw.ts:149:1 › phone labels, one-sided coverage and the operation with no territorial line
+[16/69] tests/e2e/coverage.pw.ts:3:1 › Colombia has a sourced event at the 1988 cursor, a 1964 opening and a searchable 2016 accord
+[17/69] tests/e2e/coverage.pw.ts:20:1 › unrecorded intervals retain elapsed time and link directly to the next record
+[18/69] tests/e2e/coverage.pw.ts:27:1 › a sparse archive keeps its original dates and links to the next milestone
+[19/69] tests/e2e/days.pw.ts:12:1 › asks what is left without the only war of July 1935, and puts it back
+[20/69] tests/e2e/days.pw.ts:36:1 › lists every war of a day beside the one its color stands for
+[21/69] tests/e2e/days.pw.ts:55:1 › says that the years beside a war are the ones on record
+[22/69] tests/e2e/days.pw.ts:64:1 › says when only an uncertain date covers a day
+[23/69] tests/e2e/days.pw.ts:71:1 › the pointer reads the day under it and writes one address on release
+[24/69] tests/e2e/days.pw.ts:106:1 › the keyboard moves by day, year and decade, and reaches every control
+[25/69] tests/e2e/days.pw.ts:138:1 › connects the archive, the wall and the replays
+[26/69] tests/e2e/days.pw.ts:161:3 › fits 320 px without sideways scroll or overlap
+[27/69] tests/e2e/days.pw.ts:161:3 › fits 390 px without sideways scroll or overlap
+[28/69] tests/e2e/days.pw.ts:161:3 › fits 768 px without sideways scroll or overlap
+[29/69] tests/e2e/days.pw.ts:161:3 › fits 1280 px without sideways scroll or overlap
+[30/69] tests/e2e/days.pw.ts:181:1 › touch picks a day, and reduced motion changes the wall at once
+[31/69] tests/e2e/days.pw.ts:196:1 › offers the same facts as text when the page script fails
+[32/69] tests/e2e/drone.pw.ts:13:1 › replays the chosen drone independently of the war clock with pause, restart and full timeline
+[33/69] tests/e2e/drone.pw.ts:34:1 › on a phone, shared drone replay respects reduced motion and exits to the original view
+[34/69] tests/e2e/era.pw.ts:8:1 › era bar lists every archived war, follows the list and opens a replay
+[35/69] tests/e2e/era.pw.ts:34:1 › Archive replaces live markers and returns to a dated globe after a pin replay
+[36/69] tests/e2e/era.pw.ts:66:1 › scrubbing, day steps, gaps and search keep the globe and sidebar in sync
+[37/69] tests/e2e/era.pw.ts:106:1 › held keys move the globe live and publish one shareable date on release
+[38/69] tests/e2e/era.pw.ts:128:1 › a shared day filters completed wars only, even when active conflicts started earlier
+[39/69] tests/e2e/era.pw.ts:152:1 › historical coverage follows a dated selection with overlapping wars
+[40/69] tests/e2e/era.pw.ts:167:1 › distant markers can be revealed without activating a replay
+[41/69] tests/e2e/era.pw.ts:182:1 › the timeline and map controls leave visible archive dots clickable
+[42/69] tests/e2e/era.pw.ts:206:3 › phone dates › Sources, archive dates and the selected coverage remain separately tappable
+[43/69] tests/e2e/era.pw.ts:220:3 › phone dates › date entry handles invalid days, shortcuts and a one-day campaign
+[44/69] tests/e2e/explore.pw.ts:22:1 › global marker, conflict navigation, daily overview and persistent Ukraine overlays
+[45/69] tests/e2e/explore.pw.ts:56:1 › pan follows the hand and orbit and arrow keys agree in all four directions
+[46/69] tests/e2e/explore.pw.ts:82:1 › claim first, disclosure second on phone, with a working deep link
+[47/69] tests/e2e/explore.pw.ts:103:1 › archived dates, contemporaneous fronts and sector changes
+[48/69] tests/e2e/explore.pw.ts:129:1 › Venezuela plays the approach, shows the strike and rewinds at 10×
+[49/69] tests/e2e/explore.pw.ts:161:1 › simulation, layers and the four playback speeds
+[50/69] tests/e2e/explore.pw.ts:185:1 › credit and alert choices are accessible before email confirmation
+[51/69] tests/e2e/explore.pw.ts:202:1 › mobile RSS groups show English translations, attribution and outlook evidence
+[52/69] tests/e2e/explore.pw.ts:257:1 › one headline for local and national editions retains both publishers and URLs
+[53/69] tests/e2e/explore.pw.ts:289:1 › slow phone opens a comparison on the first tap and receives the live sources in place
+[54/69] tests/e2e/explore.pw.ts:335:1 › live corrections close withdrawn events and recover from a failed incremental request
+[55/69] tests/e2e/explore.pw.ts:381:1 › Orion plays once, supports stage jumps and removes old strikes when seeking
+[56/69] tests/e2e/opening.pw.ts:16:1 › Cuba opens with jets, steps through release and impact, and rewinds without future markers
+[57/69] tests/e2e/opening.pw.ts:46:1 › a shared Cuba strike opens paused at the order for reduced motion on mobile
+[58/69] tests/e2e/opening.pw.ts:57:1 › shared Havana replay plays the approach, release, turn and impact in order at 1×
+[59/69] tests/e2e/panel.pw.ts:5:1 › dragging the mobile grip tracks a finger, snaps both ways and cancels safely
+[60/69] tests/e2e/panel.pw.ts:43:1 › a mouse drag on the catalog grip does not cause a second toggle
+[61/69] tests/e2e/pickers.pw.ts:13:1 › keyboard search, accents, duplicate names, empty results and scope of an alert request
+[62/69] tests/e2e/pickers.pw.ts:68:1 › city picker reaches the last row, stays within a narrow dialog and returns focus
+[63/69] tests/e2e/pickers.pw.ts:91:1 › search filters and phone replay speed can be changed without closing their parent
+[64/69] tests/e2e/startup.pw.ts:12:3 › the globe and panel keep their footprint through startup at 1440px
+[65/69] tests/e2e/startup.pw.ts:12:3 › the globe and panel keep their footprint through startup at 390px
+[66/69] tests/e2e/startup.pw.ts:56:1 › a failed entry script reveals the readable conflict page
+[67/69] tests/e2e/startup.pw.ts:66:3 › without JavaScript › the server directory and historical links remain usable
+[68/69] tests/e2e/startup.pw.ts:76:1 › on a stalled connection only the reader can switch to text
+[69/69] tests/e2e/startup.pw.ts:96:1 › slow scores keep the list steady and never block offline browsing
+  69 passed (2.4m)
+exit 0
+
+$ npx playwright test days.pw.ts, with browserName firefox
+13 passed (33.7s)
+
+$ npx playwright test days.pw.ts, with browserName webkit
+13 passed (20.5s)
