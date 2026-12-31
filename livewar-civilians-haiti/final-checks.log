@@ -1,0 +1,194 @@
+Final checks for show-attacks-on-civilians-in-haiti
+Local folders are shortened. Asset lists, Node warnings and the Wrangler notice are left out.
+
+Commit ec2fee940aa22f99766f8ab28322824b390c5997 on top of fde4f4a7d3ce8d99bf9dfe09a8feb92c3bd2de23
+Node v24.13.0, macOS, Playwright 1.66.1 with its Chromium
+
+$ python3 scripts/catalog.py   (from UCDP files downloaded again, then compare with the commit)
+exit code 0
+haiti 179 205 2024-03-06 2026-11-30
+git status reports no changed file: every pack, catalog.json and coverage.json match the commit byte for byte.
+
+$ npm run verify
+> livewar@0.1.0 verify
+> npm run build && npm test && npm run cf:check
+
+> livewar@0.1.0 build
+> npm run typecheck && vite build
+
+> livewar@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./shared/pages" without a file extension (vite.config.ts:2:41). Add the file extension
+  - import "./shared/routes" without a file extension (vite.config.ts:3:38). Add the file extension
+  - import "./catalog" without a file extension (shared/routes.ts:2:33). Add the file extension
+  - import "./catalog" without a file extension (shared/pages.ts:2:44). Add the file extension
+  - import "./time" without a file extension (shared/routes.ts:3:22). Add the file extension
+  - import "./time" without a file extension (shared/pages.ts:3:28). Add the file extension
+  - import "./routes" without a file extension (shared/pages.ts:4:51). Add the file extension
+  - import "../data/historical/campaigns" without a file extension (shared/pages.ts:5:24). Add the file extension
+  - JSON import "../public/history/cuba.json" without import attributes (shared/pages.ts:6:18). Add `with { type: 'json' }`
+  - import "../data/conflicts/openings" without a file extension (shared/catalog.ts:1:27). Add the file extension
+  - import "./types" without a file extension (shared/time.ts:1:19). Add the file extension
+  - import "./pack" without a file extension (data/historical/campaigns.ts:1:35). Add the file extension
+  - import "../data/historical/pack" without a file extension (shared/catalog.ts:2:24). Add the file extension
+  - import "./ww1" without a file extension (data/historical/campaigns.ts:2:24). Add the file extension
+  - import "../data/historical/imports" without a file extension (shared/catalog.ts:3:23). Add the file extension
+  - JSON import "../data/conflicts/catalog.json" without import attributes (shared/catalog.ts:4:21). Add `with { type: 'json' }`
+  - JSON import "../data/conflicts/emerging.json" without import attributes (shared/catalog.ts:5:22). Add `with { type: 'json' }`
+  - import "./ww2" without a file extension (data/historical/campaigns.ts:3:25). Add the file extension
+  - import "./vietnam" without a file extension (data/historical/campaigns.ts:4:23). Add the file extension
+  - import "./korea" without a file extension (data/historical/campaigns.ts:5:21). Add the file extension
+  - import "./angola" without a file extension (data/historical/campaigns.ts:6:22). Add the file extension
+  - JSON import "./atlas.json" without import attributes (data/historical/pack.ts:2:20). Add `with { type: 'json' }`
+  - JSON import "./colombia.json" without import attributes (data/conflicts/openings.ts:2:22). Add `with { type: 'json' }`
+  - import "./bosnia" without a file extension (data/historical/campaigns.ts:7:22). Add the file extension
+  - import "./pack" without a file extension (data/historical/imports.ts:2:20). Add the file extension
+  - import "./venezuela" without a file extension (data/historical/campaigns.ts:8:25). Add the file extension
+  - import "./pack" without a file extension (data/historical/vietnam.ts:1:52). Add the file extension
+  - import "./pack" without a file extension (data/historical/ww2.ts:1:48). Add the file extension
+  - import "./pack" without a file extension (data/historical/ww1.ts:1:46). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 5921 modules transformed.
+rendering chunks...
+computing gzip size...
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1300 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.41s
+
+> livewar@0.1.0 test
+> vitest run
+
+ RUN  v4.1.12 <repo>
+
+ Test Files  21 passed (21)
+      Tests  175 passed (175)
+   Start at  21:51:49
+   Duration  10.01s (transform 51.59s, setup 0ms, import 92.04s, tests 22.28s, environment 17ms)
+
+> livewar@0.1.0 cf:check
+> wrangler deploy --dry-run --outdir work/dry
+
+ ⛅️ wrangler 4.177.0
+
+✨ Read 1964 files from the assets directory <repo>/dist
+Total Upload: 2909.15 KiB / gzip: 688.24 KiB
+Your Worker has access to the following bindings:
+Binding                                                                       Resource
+env.STREAM (StreamHub)                                                        Durable Object
+env.EMAIL (unrestricted - senders: alerts@livewar.org)                        Send Email
+env.POLL (livewar-poll)                                                       Queue
+env.DB (livewar)                                                              D1 Database
+env.SNAPSHOTS (livewar-snapshots)                                             R2 Bucket
+env.AI                                                                        AI
+env.ASSETS                                                                    Assets
+env.LIVE_FEEDS ("true")                                                       Environment Variable
+env.PUBLIC_ORIGIN ("https://livewar.org")                                     Environment Variable
+env.EMAIL_DELIVERY ("disabled")                                               Environment Variable
+env.EMAIL_FROM ("alerts@livewar.org")                                         Environment Variable
+env.DAILY_EMAIL_LIMIT ("200")                                                 Environment Variable
+env.AI_DAILY_REQUEST_LIMIT ("100")                                            Environment Variable
+env.TRANSLATION_DAILY_LIMIT ("1000")                                          Environment Variable
+env.OPENAI_MODEL ("gpt-5.4-nano")                                             Environment Variable
+
+--dry-run: exiting now.
+exit code 0
+
+$ npm run dev -- --seed   (started first, so the browser tests use it)
+{"ok":true}
+
+$ npm run test:e2e
+> livewar@0.1.0 test:e2e
+> playwright test
+
+Running 65 tests using 1 worker
+
+[1/65] tests/e2e/blocs.pw.ts:3:1 › choosing blocs marks the parties, keeps the address and stops at two
+[2/65] tests/e2e/blocs.pw.ts:25:1 › Archive hides the blocs and Active keeps them, on links and on the way back
+[3/65] tests/e2e/blocs.pw.ts:43:1 › a direct Archive link ignores blocs and its pins stay clickable
+[4/65] tests/e2e/blocs.pw.ts:53:68 › bloc controls leave every Active pin and the status clickable at 761×580
+[5/65] tests/e2e/blocs.pw.ts:53:68 › bloc controls leave every Active pin and the status clickable at 1440×900
+[6/65] tests/e2e/blocs.pw.ts:69:1 › the picker shows the sources of the chosen blocs on a phone
+[7/65] tests/e2e/blocs.pw.ts:78:1 › conflict labels follow the parties in each conflict panel, not its flags
+[8/65] tests/e2e/civilians.pw.ts:10:1 › Haiti marks attacks on civilians apart from fighting and shows either one alone
+[9/65] tests/e2e/civilians.pw.ts:39:1 › an attack names who UCDP attributes it to, links its record and offers no weapon animation
+[10/65] tests/e2e/civilians.pw.ts:52:1 › a marker with several attacks never hands them all to the latest attacker
+[11/65] tests/e2e/civilians.pw.ts:65:1 › the timeline has a table of the same records for screen readers
+[12/65] tests/e2e/civilians.pw.ts:75:1 › a replay without these records says what it leaves out
+[13/65] tests/e2e/civilians.pw.ts:92:1 › an older coverage file without these records does not take the notes down
+[14/65] tests/e2e/civilians.pw.ts:98:1 › the Haiti methods name the share, the UCDP threshold and what still sits elsewhere
+[15/65] tests/e2e/civilians.pw.ts:107:30 › the choice fits a 320 px phone and answers to touch size
+[16/65] tests/e2e/civilians.pw.ts:107:30 › the choice fits a 390 px phone and answers to touch size
+[17/65] tests/e2e/comparisons.pw.ts:24:1 › compare Marne from the archive and reopen exactly the shared position
+[18/65] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Taegu with the same camera
+[19/65] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Yanggu with the same camera
+[20/65] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Huambo with the same camera
+[21/65] tests/e2e/comparisons.pw.ts:73:3 › replays the two sourced maps at Jajce with the same camera
+[22/65] tests/e2e/comparisons.pw.ts:92:1 › Normandy dates respect map layers and return to normal replay on scrub or play
+[23/65] tests/e2e/comparisons.pw.ts:122:1 › four orbit drags and arrow keys agree, switching dates preserves manual perspective
+[24/65] tests/e2e/comparisons.pw.ts:149:1 › phone labels, one-sided coverage and the operation with no territorial line
+[25/65] tests/e2e/coverage.pw.ts:3:1 › Colombia has a sourced event at the 1988 cursor, a 1964 opening and a searchable 2016 accord
+[26/65] tests/e2e/coverage.pw.ts:20:1 › unrecorded intervals retain elapsed time and link directly to the next record
+[27/65] tests/e2e/coverage.pw.ts:27:1 › a sparse archive keeps its original dates and links to the next milestone
+[28/65] tests/e2e/drone.pw.ts:13:1 › replays the chosen drone independently of the war clock with pause, restart and full timeline
+[29/65] tests/e2e/drone.pw.ts:34:1 › on a phone, shared drone replay respects reduced motion and exits to the original view
+[30/65] tests/e2e/era.pw.ts:8:1 › era bar lists every archived war, follows the list and opens a replay
+[31/65] tests/e2e/era.pw.ts:34:1 › Archive replaces live markers and returns to a dated globe after a pin replay
+[32/65] tests/e2e/era.pw.ts:66:1 › scrubbing, day steps, gaps and search keep the globe and sidebar in sync
+[33/65] tests/e2e/era.pw.ts:106:1 › held keys move the globe live and publish one shareable date on release
+[34/65] tests/e2e/era.pw.ts:128:1 › a shared day filters completed wars only, even when active conflicts started earlier
+[35/65] tests/e2e/era.pw.ts:152:1 › historical coverage follows a dated selection with overlapping wars
+[36/65] tests/e2e/era.pw.ts:167:1 › distant markers can be revealed without activating a replay
+[37/65] tests/e2e/era.pw.ts:182:1 › the timeline and map controls leave visible archive dots clickable
+[38/65] tests/e2e/era.pw.ts:206:3 › phone dates › Sources, archive dates and the selected coverage remain separately tappable
+[39/65] tests/e2e/era.pw.ts:220:3 › phone dates › date entry handles invalid days, shortcuts and a one-day campaign
+[40/65] tests/e2e/explore.pw.ts:22:1 › global marker, conflict navigation, daily overview and persistent Ukraine overlays
+[41/65] tests/e2e/explore.pw.ts:56:1 › pan follows the hand and orbit and arrow keys agree in all four directions
+[42/65] tests/e2e/explore.pw.ts:82:1 › claim first, disclosure second on phone, with a working deep link
+[43/65] tests/e2e/explore.pw.ts:103:1 › archived dates, contemporaneous fronts and sector changes
+[44/65] tests/e2e/explore.pw.ts:129:1 › Venezuela plays the approach, shows the strike and rewinds at 10×
+[45/65] tests/e2e/explore.pw.ts:161:1 › simulation, layers and the four playback speeds
+[46/65] tests/e2e/explore.pw.ts:185:1 › credit and alert choices are accessible before email confirmation
+[47/65] tests/e2e/explore.pw.ts:202:1 › mobile RSS groups show English translations, attribution and outlook evidence
+[48/65] tests/e2e/explore.pw.ts:257:1 › one headline for local and national editions retains both publishers and URLs
+[49/65] tests/e2e/explore.pw.ts:289:1 › slow phone opens a comparison on the first tap and receives the live sources in place
+[50/65] tests/e2e/explore.pw.ts:335:1 › live corrections close withdrawn events and recover from a failed incremental request
+[51/65] tests/e2e/explore.pw.ts:381:1 › Orion plays once, supports stage jumps and removes old strikes when seeking
+[52/65] tests/e2e/opening.pw.ts:16:1 › Cuba opens with jets, steps through release and impact, and rewinds without future markers
+[53/65] tests/e2e/opening.pw.ts:46:1 › a shared Cuba strike opens paused at the order for reduced motion on mobile
+[54/65] tests/e2e/opening.pw.ts:57:1 › shared Havana replay plays the approach, release, turn and impact in order at 1×
+[55/65] tests/e2e/panel.pw.ts:5:1 › dragging the mobile grip tracks a finger, snaps both ways and cancels safely
+[56/65] tests/e2e/panel.pw.ts:43:1 › a mouse drag on the catalog grip does not cause a second toggle
+[57/65] tests/e2e/pickers.pw.ts:13:1 › keyboard search, accents, duplicate names, empty results and scope of an alert request
+[58/65] tests/e2e/pickers.pw.ts:68:1 › city picker reaches the last row, stays within a narrow dialog and returns focus
+[59/65] tests/e2e/pickers.pw.ts:91:1 › search filters and phone replay speed can be changed without closing their parent
+[60/65] tests/e2e/startup.pw.ts:12:3 › the globe and panel keep their footprint through startup at 1440px
+[61/65] tests/e2e/startup.pw.ts:12:3 › the globe and panel keep their footprint through startup at 390px
+[62/65] tests/e2e/startup.pw.ts:56:1 › a failed entry script reveals the readable conflict page
+[63/65] tests/e2e/startup.pw.ts:66:3 › without JavaScript › the server directory and historical links remain usable
+[64/65] tests/e2e/startup.pw.ts:76:1 › on a stalled connection only the reader can switch to text
+[65/65] tests/e2e/startup.pw.ts:96:1 › slow scores keep the list steady and never block offline browsing
+  65 passed (3.2m)
+exit code 0
+
+$ community check of the organization, from base fde4f4a
+Community checks passed.
+
+$ git merge-tree --write-tree HEAD <open pull request>
+#25 08b3c93: no conflict
+#26 b83ca50: no conflict
+#27 0c3fbfa: no conflict
+#28 a619c92: conflict in src/app/store.ts, src/components/Details.tsx, src/simulation/hooks.ts
+#29 3c05b7b: no conflict
+#31 84737ca: no conflict
+
+$ merge #25, #26, #27, #29 and #31 on top of this branch in a scratch copy
+tsc: no errors
+vitest: 24 files and 217 tests passed
